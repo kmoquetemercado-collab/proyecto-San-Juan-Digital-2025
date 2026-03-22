@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Mix - San Juan Digital 2025</title>
+    <style>
+        /* 1. VARIABLES CON EL COLOR AMARILLO DORADO SOLICITADO */
+        :root {
+            --primary: #D97706; /* Color Amarillo Dorado exacto */
+            --primary-dark: #b45309;
+            --bg-body: #ffffff;
+            --bg-alt: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --font-system: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-system); line-height: 1.6; color: var(--text-main); background-color: var(--bg-body); }
+
+        /* 2. NAVEGACIÓN */
+        .navbar {
+            position: sticky; top: 0; background: white;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1rem 5%; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000;
+        }
+        .nav-brand { font-weight: bold; color: var(--primary); font-size: 1.2rem; }
+        .nav-links { display: flex; list-style: none; gap: 1rem; }
+        .nav-links button {
+            background: none; border: none; font-weight: 600; color: var(--text-muted);
+            cursor: pointer; padding-bottom: 4px; transition: 0.3s;
+        }
+        .nav-links button.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+        /* 3. SISTEMA DE VISTAS */
+        .view { display: none; padding: 2rem 5%; animation: fadeIn 0.4s ease; }
+        .view.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* 4. GRID DE PRODUCTOS (8 PRODUCTOS) */
+        .product-grid {
+            display: grid; gap: 1.5rem; margin-top: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; transition: 0.2s; }
+        .card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card-content { padding: 1rem; text-align: center; }
+        .price-tag { display: block; color: var(--primary); font-weight: bold; font-size: 1.1rem; margin: 0.5rem 0; }
+
+        /* 5. FORMULARIO DE PAGO */
+        .payment-form {
+            max-width: 500px; margin: 2rem auto; background: var(--bg-alt);
+            padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0;
+        }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+        .form-group input {
+            width: 100%; padding: 0.8rem; border: 1px solid #cbd5e1;
+            border-radius: 6px; font-size: 1rem;
+        }
+        .form-row { display: flex; gap: 1rem; }
+
+        /* 6. BOTONES */
+        .btn-primary {
+            background-color: var(--primary); color: white; border: none;
+            padding: 0.8rem 1.5rem; border-radius: 6px; font-weight: bold;
+            cursor: pointer; width: 100%; transition: 0.3s;
+        }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+
+        /* 7. ACCESIBILIDAD */
+        button:focus, input:focus { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+        footer { text-align: center; padding: 3rem; background: var(--bg-alt); margin-top: 2rem; border-top: 1px solid #ddd; }
+        footer a { color: var(--primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-brand">FASHION MIX <br> <small style="color:var(--text-muted); font-size:0.7rem;">Piedra Blanca - Sector 13</small></div>
+        <nav>
+            <ul class="nav-links">
+                <li><button onclick="switchView('home')" id="btn-home" class="active">Inicio</button></li>
+                <li><button onclick="switchView('shop')" id="btn-shop">Tienda</button></li>
+                <li><button onclick="switchView('info')" id="btn-info">Contacto</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- VISTA INICIO -->
+        <section id="home" class="view active">
+            <h1 style="color: var(--primary); font-size: 2.2rem;">Tu Estilo, Tu Página</h1>
+            <p>Bienvenido a Fashion Mix. Explora nuestra colección juvenil exclusiva en Piedra Blanca.</p>
+            <div style="margin-top: 2rem; border-radius: 15px; overflow: hidden; height: 300px;">
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800" alt="Banner boutique" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <button class="btn-primary" onclick="switchView('shop')" style="margin-top: 2rem; max-width: 200px;">Ver Productos</button>
+        </section>
+
+        <!-- VISTA PRODUCTOS (8 Productos con imagen de pantalón corregida) -->
+        <section id="shop" class="view">
+            <h2 style="border-left: 5px solid var(--primary); padding-left: 10px;">Catálogo Juvenil</h2>
+            <div class="product-grid">
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400" alt="Jeans Slim">
+                    <div class="card-content">
+                        <h3>Jeans Slim Fit</h3>
+                        <span class="price-tag">RD$ 1,600.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Jeans Slim Fit', 1600)">Comprar</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" alt="T-Shirt">
+                    <div class="card-content">
+                        <h3>T-Shirt Minimalist</h3>
+                        <span class="price-tag">RD$ 850.00</span>
+                        <button class="btn-primary" onclick="goToPayment('T-Shirt Minimalist', 850)">Comprar</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400" alt="Chaqueta">
+                    <div class="card-content">
+                        <h3>Chaqueta Denim</h3>
+                        <span class="price-tag">RD$ 2,200.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Chaqueta Denim', 2200)">Comprar</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400" alt="Gorra">
+                    <div class="card-content">
+                        <h3>Gorra Trucker PB</h3>
+                        <span class="price-tag">RD$ 550.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Gorra Trucker PB', 550)">Comprar</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400" alt="Shorts">
+                    <div class="card-content">
+                        <h3>Shorts Verano</h3>
+                        <span class="price-tag">RD$ 900.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Shorts Verano', 900)">Comprar</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=400" alt="Sudadera">
+                    <div class="card-content">
+                        <h3>Sudadera Urbana</h3>
+                        <span class="price-tag">RD$ 1,800.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Sudadera Urbana', 1800)">Comprar</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400" alt="T-Shirt Black">
+                    <div class="card-content">
+                        <h3>Black Edition Tee</h3>
+                        <span class="price-tag">RD$ 950.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Black Edition Tee', 950)">Comprar</button>
+                    </div>
+                </article>
+                <!-- IMAGEN CORREGIDA: PANTALÓN LARGO -->
+                <article class="card">
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400" alt="Pantalón Largo">
+                    <div class="card-content">
+                        <h3>Pantalón Largo Cargo</h3>
+                        <span class="price-tag">RD$ 2,100.00</span>
+                        <button class="btn-primary" onclick="goToPayment('Pantalón Largo Cargo', 2100)">Comprar</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- VISTA PAGO -->
+        <section id="payment" class="view">
+            <h2 style="text-align:center;">Finalizar Compra</h2>
+            <div class="payment-form">
+                <p id="order-summary" style="margin-bottom: 1.5rem; font-weight: bold; color: var(--primary);"></p>
+                <form id="checkout-form" onsubmit="processPayment(event)">
+                    <div class="form-group">
+                        <label for="card-name">Nombre en la tarjeta</label>
+                        <input type="text" id="card-name" placeholder="Ej. Juan Pérez" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="card-number">Número de tarjeta</label>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="16" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-expiry">Expiración</label>
+                            <input type="text" id="card-expiry" placeholder="MM/AA" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="card-cvc">CVC</label>
+                            <input type="password" id="card-cvc" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Pagar Ahora</button>
+                    <button type="button" onclick="switchView('shop')" style="background:none; border:none; margin-top:1rem; width:100%; cursor:pointer;">Cancelar</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- VISTA CONTACTO -->
+        <section id="info" class="view">
+            <h2>Información y Contacto</h2>
+            <div style="background: var(--bg-alt); padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                <p><strong>🕒 Horario:</strong> Lun–Sáb 10:00–19:00</p>
+                <p><strong>📍 Sector:</strong> Piedra Blanca, San Juan</p>
+                <p><strong>💳 Métodos:</strong> Efectivo, Tarjeta, Transferencia</p>
+                <br>
+                <a href="https://wa.me/18095550125" class="btn-primary" style="text-decoration:none;">WhatsApp: +1 809-555-0125</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Boutique Fashion Mix</p>
+        <p><a href="#">Sitio Oficial AC-SJM</a></p>
+    </footer>
+
+    <script>
+        function switchView(viewId) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(viewId).classList.add('active');
+            const btn = document.getElementById('btn-' + viewId);
+            if(btn) btn.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function goToPayment(productName, price) {
+            document.getElementById('order-summary').innerText = `Estás comprando: ${productName} (RD$ ${price})`;
+            switchView('payment');
+        }
+
+        function processPayment(event) {
+            event.preventDefault();
+            const btn = event.target.querySelector('button');
+            btn.innerText = "Procesando...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert("¡Pago Exitoso! Tu orden ha sido procesada por San Juan Digital 2025.");
+                event.target.reset();
+                btn.innerText = "Pagar Ahora";
+                btn.disabled = false;
+                switchView('home');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
